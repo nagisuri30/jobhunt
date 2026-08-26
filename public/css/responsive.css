@@ -1,0 +1,316 @@
+@media only screen and (max-width: 1250px) {
+.carousel-control-prev {
+    left: 0px;
+}
+.carousel-control-next {
+    right: 0px;
+}
+.container {
+    padding: 0 30px;
+}
+.row {
+    padding: 0;
+}
+}
+@media only screen and (max-width: 1199px) {
+.bnr-cont h3 {
+    font-size: 17px;
+    margin: 0 0 1rem;
+}
+.bnr-cont h1 {
+    font-size: 26px;
+    line-height: 42px;
+    margin: 0 0 1.2rem;
+}
+.col-banner {
+    padding: 50px 0;
+}
+.col-about {
+    padding: 4rem 0 3rem;
+}
+.rgt-cont h2 {
+    font-size: 27px;
+    line-height: 40px;
+    margin: 0 0 12px;
+}
+.all-head h2 {
+    font-size: 36px;
+}
+.testi-area p {
+    padding: 0 2rem;
+}
+.inn-numb h3 {
+    font-size: 28px;
+}
+.inn-numb p {
+    font-size: 14px;
+}
+.col-cta h2 {
+    font-size: 32px;
+}
+.list-all {
+    padding-right: 40px;
+}
+.list-all h4 {
+    font-size: 17px;
+}
+.vdo-slider .carousel-item iframe {
+    padding: 0 10rem;
+}
+.nav-main li {
+    padding: 0 15px;
+}
+}
+@media only screen and (max-width: 991px) {
+.bnr-cont h3 {
+    font-size: 15px;
+}	
+.bnr-cont h1 {
+    font-size: 21px;
+    line-height: 36px;
+}
+.bnr-cont li b {
+    font-size: 15px;
+}
+.bnr-cont li {
+    padding: 0 0 12px;
+}
+.bnr-cont a {
+    margin: 22px 0 0;
+}
+.rgt-cont {
+    padding: 0 0 0 30px;
+}
+.rgt-cont p {
+    font-size: 16px;
+    margin: 0 0 10px;
+}
+.rgt-cont h2 {
+    font-size: 21px;
+    line-height: 30px;
+    margin: 0 0 12px;
+}
+.rgt-cont li {
+    font-size: 14px;
+    padding: 0 0 12px 24px;
+}
+.all-head h2 {
+    font-size: 30px;
+}
+.testi-area p {
+    line-height: 28px;
+    font-size: 15px;
+    padding: 0;
+}
+.inn-numb h3 {
+    font-size: 24px;
+}
+.col-numbers {
+    padding: 3rem 0;
+    margin: 3rem 0 0;
+}
+.col-cta h2 {
+    font-size: 28px;
+}
+.col-video .all-head h5 {
+    padding: 0 0rem;
+}
+.vdo-slider .carousel-item iframe {
+    padding: 0 6rem;
+}
+.foot-all textarea {
+    width: 100%;
+}
+.foot-all li {
+    width: 100%;
+}
+.mail-main {
+    display: block;
+    background: transparent;
+}
+.main-inpt {
+    width: 100%;
+    margin: 0 0 14px;
+}
+.main-inpt input {
+    background: #28292b;
+    padding: 13px 20px;
+}
+.inpt-sbmt {
+    width: 50%;
+}
+.copy-foot {
+    margin: 2rem 0 0;
+}
+.col-video {
+    padding: 3rem 0;
+}
+.top-side-conts {
+    display: none;
+}
+.hdr-top {
+    border-bottom: 0px solid #eaeaea;
+}
+.navbar-toggler-icon .fa {
+    color: #000 !important;
+}
+.hdr-btm {
+    border-bottom: none;
+}
+.navbar-toggler {
+    position: absolute;
+    right: -15px;
+    top: -43px;
+    outline: none !important;
+}
+.fixed-header {
+    border-bottom: 1px solid #efefef;
+}
+}
+@media only screen and (max-width: 767px) {
+.foot-top {
+    display: block;
+}
+.rgt-cont {
+    padding: 30px 0 0 0px;
+}	
+.all-head h2 {
+    font-size: 24px;
+}
+.inn-numb {
+    width: 33.33%;
+    text-align: center;
+    float: left;
+    margin: 0 0 2rem;
+}
+.all-numb {
+    padding: 3rem 0 0;
+    display: block;
+    float: left;
+}
+.diet-list {
+    display: block;
+}
+.list-all {
+    width: 100%;
+    padding-right: 0;
+    margin: 0 0 20px;
+}
+.dietpln-btn a {
+    padding: 14px 40px;
+    font-size: 15px;
+}
+.all-head p {
+    font-size: 17px;
+}
+.all-head h5 {
+    font-size: 14px;
+}
+.vdo-slider .carousel-item iframe {
+    padding: 0 0rem;
+}
+.carousel-control-prev {
+    top: 50%;
+    transform: translate(10px,-50%);
+}
+.carousel-control-next {
+    top: 50%;
+    transform: translate(10px,-50%);
+}
+.foot-msg, .foot-all, .foot-cont {
+    padding: 0;
+}
+.foot-all {
+    margin: 40px 0 0;
+    padding: 0;
+}
+.foot-all:first-child {
+    margin: 0;
+}
+.foot-cont {
+    clear: both;
+    padding: 12px 0 0;
+}
+.col-cta h2 {
+    font-size: 23px;
+}
+.navbar-toggler {
+    top: -49px;
+}
+.fixed-header .navbar-brand img {
+    height: auto;
+}
+.col-cta {
+    clear: both;
+}
+.card .col-md-6:first-child {
+    display: none;
+}
+.lef-logo {
+    width: 40%;
+}
+}
+@media only screen and (max-width: 575px) {
+.dietpln-btn a {
+    text-align: center;
+}	
+.all-head h5 {
+    margin: 5px 0 0;
+    line-height: 23px;
+}
+.all-head h2 {
+    font-size: 20px;
+}
+.navbar-toggler {
+    top: -42px;
+}
+.cpy-inn {
+    display: block;
+}
+.lef-copy {
+    width: 100%;
+    text-align: center;
+}
+.ft-scl {
+    width: 100%;
+    text-align: center;
+    float: none;
+    justify-content: center;
+    margin: 10px 0 0;
+}
+}
+@media only screen and (max-width: 479px) {
+.navbar-toggler {
+    top: -36px;
+}	
+.bnr-cont h1 {
+    font-size: 16px;
+    line-height: 32px;
+}
+.bnr-cont a {
+    padding: 14px 30px;
+}
+.rgt-cont h2 {
+    font-size: 17px;
+    line-height: 28px;
+}
+.inn-numb {
+    width: 100%;
+}
+.col-cta h2 {
+    font-size: 19px;
+}
+.btn-cen a {
+    padding: 12px 20px;
+    font-size: 15px;
+}
+.list-all h4 {
+    font-size: 16px;
+}
+.dietpln-btn a {
+    padding: 14px 20px;
+}
+.testis-btn a {
+    font-size: 15px;
+}
+}

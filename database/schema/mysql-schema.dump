@@ -1,0 +1,1468 @@
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+DROP TABLE IF EXISTS `admin_password_resets`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `admin_password_resets` (
+  `email` varchar(100) NOT NULL,
+  `token` varchar(190) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  KEY `admin_password_resets_email_index` (`email`),
+  KEY `admin_password_resets_token_index` (`token`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `admins`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `admins` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `role_id` int NOT NULL DEFAULT '0',
+  `name` varchar(191) NOT NULL,
+  `email` varchar(191) NOT NULL,
+  `password` varchar(191) NOT NULL,
+  `remember_token` varchar(100) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `users_email_unique` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=DYNAMIC;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `applicant_messages`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `applicant_messages` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` int DEFAULT NULL,
+  `user_name` varchar(150) DEFAULT NULL,
+  `from_id` int DEFAULT NULL,
+  `to_id` int DEFAULT NULL,
+  `to_email` varchar(100) DEFAULT NULL,
+  `to_name` varchar(100) DEFAULT NULL,
+  `from_name` varchar(100) DEFAULT NULL,
+  `from_email` varchar(100) DEFAULT NULL,
+  `from_phone` varchar(20) DEFAULT NULL,
+  `message_txt` mediumtext,
+  `subject` varchar(200) DEFAULT NULL,
+  `is_read` tinyint(1) DEFAULT '0',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `blog_categories`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `blog_categories` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `heading` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `slug` varchar(250) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `blogs`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `blogs` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `heading` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
+  `slug` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
+  `cate_id` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
+  `content` text CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
+  `image` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
+  `featured` enum('1','0') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT '0',
+  `meta_title` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
+  `lang` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
+  `meta_keywords` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
+  `meta_descriptions` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
+  `remember_token` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `career_levels`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `career_levels` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `career_level_id` int DEFAULT '0',
+  `career_level` varchar(200) DEFAULT NULL,
+  `is_default` tinyint(1) DEFAULT '0',
+  `is_active` tinyint(1) DEFAULT NULL,
+  `sort_order` int DEFAULT '99999',
+  `lang` varchar(10) DEFAULT 'en',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `cities`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `cities` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `city_id` int DEFAULT '0',
+  `city` varchar(30) NOT NULL,
+  `state_id` int NOT NULL,
+  `is_default` int DEFAULT '0',
+  `is_active` int NOT NULL DEFAULT '1',
+  `sort_order` int NOT NULL DEFAULT '9999',
+  `lang` varchar(10) NOT NULL DEFAULT 'en',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=DYNAMIC;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `cms`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `cms` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `page_slug` varchar(250) DEFAULT NULL,
+  `show_in_top_menu` tinyint(1) DEFAULT '0',
+  `show_in_footer_menu` tinyint(1) DEFAULT '0',
+  `seo_title` text,
+  `seo_description` text,
+  `seo_keywords` text,
+  `seo_other` text,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `cms_content`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `cms_content` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `page_id` int DEFAULT NULL,
+  `page_title` text,
+  `page_content` mediumtext,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `lang` varchar(10) DEFAULT 'en',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `companies`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `companies` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(155) DEFAULT NULL,
+  `email` varchar(100) DEFAULT NULL,
+  `ceo` varchar(60) DEFAULT NULL,
+  `industry_id` int DEFAULT '0',
+  `ownership_type_id` int DEFAULT '0',
+  `description` mediumtext,
+  `location` varchar(155) DEFAULT NULL,
+  `no_of_offices` int DEFAULT NULL,
+  `website` varchar(155) DEFAULT NULL,
+  `no_of_employees` varchar(15) DEFAULT NULL,
+  `established_in` varchar(12) DEFAULT NULL,
+  `fax` varchar(30) DEFAULT NULL,
+  `phone` varchar(30) DEFAULT NULL,
+  `logo` varchar(155) DEFAULT NULL,
+  `country_id` int DEFAULT '0',
+  `state_id` int DEFAULT '0',
+  `city_id` int DEFAULT '0',
+  `slug` varchar(155) DEFAULT NULL,
+  `is_active` tinyint(1) DEFAULT '1',
+  `is_featured` tinyint(1) DEFAULT '0',
+  `verified` tinyint(1) DEFAULT '0',
+  `verification_token` varchar(255) DEFAULT NULL,
+  `password` varchar(100) DEFAULT NULL,
+  `remember_token` varchar(100) DEFAULT NULL,
+  `map` text,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  `facebook` varchar(250) DEFAULT NULL,
+  `twitter` varchar(250) DEFAULT NULL,
+  `linkedin` varchar(250) DEFAULT NULL,
+  `google_plus` varchar(250) DEFAULT NULL,
+  `pinterest` varchar(250) DEFAULT NULL,
+  `package_id` int DEFAULT '0',
+  `package_start_date` timestamp NULL DEFAULT NULL,
+  `package_end_date` timestamp NULL DEFAULT NULL,
+  `jobs_quota` int DEFAULT '0',
+  `availed_jobs_quota` int DEFAULT '0',
+  `is_subscribed` tinyint(1) DEFAULT '1',
+  `cvs_package_id` int DEFAULT NULL,
+  `cvs_package_start_date` timestamp NULL DEFAULT NULL,
+  `cvs_package_end_date` timestamp NULL DEFAULT NULL,
+  `cvs_quota` int DEFAULT NULL,
+  `availed_cvs_quota` int DEFAULT NULL,
+  `availed_cvs_ids` text,
+  `email_verified_at` timestamp NULL DEFAULT NULL,
+  `payment_method` varchar(255) DEFAULT NULL,
+  `type` varchar(255) DEFAULT NULL,
+  `count` int DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=DYNAMIC;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `company_messages`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `company_messages` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `company_id` int DEFAULT NULL,
+  `seeker_id` int DEFAULT NULL,
+  `message` text CHARACTER SET utf8 COLLATE utf8_general_ci,
+  `status` enum('viewed','unviewed') NOT NULL DEFAULT 'unviewed',
+  `type` enum('message','reply') DEFAULT 'message',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `company_password_resets`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `company_password_resets` (
+  `email` varchar(191) NOT NULL,
+  `token` varchar(191) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  KEY `password_resets_email_index` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `contact_messages`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `contact_messages` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `full_name` varchar(100) DEFAULT NULL,
+  `email` varchar(100) DEFAULT NULL,
+  `phone` varchar(20) DEFAULT NULL,
+  `message_txt` mediumtext,
+  `subject` varchar(200) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `countries`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `countries` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `country_id` int DEFAULT '0',
+  `country` varchar(150) DEFAULT NULL,
+  `nationality` varchar(150) DEFAULT NULL,
+  `is_default` tinyint(1) DEFAULT '0',
+  `is_active` tinyint(1) DEFAULT '0',
+  `sort_order` int DEFAULT '9999',
+  `lang` varchar(10) DEFAULT 'en',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=DYNAMIC;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `countries_details`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `countries_details` (
+  `id` int NOT NULL,
+  `country_id` int DEFAULT '0',
+  `sort_name` varchar(5) NOT NULL,
+  `phone_code` int NOT NULL,
+  `currency` varchar(60) DEFAULT NULL,
+  `code` varchar(7) DEFAULT NULL,
+  `symbol` varchar(7) DEFAULT NULL,
+  `thousand_separator` varchar(2) DEFAULT NULL,
+  `decimal_separator` varchar(2) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `degree_levels`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `degree_levels` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `degree_level_id` int DEFAULT '0',
+  `degree_level` varchar(200) DEFAULT NULL,
+  `is_default` tinyint(1) DEFAULT '0',
+  `is_active` tinyint(1) DEFAULT NULL,
+  `sort_order` int DEFAULT '99999',
+  `lang` varchar(10) DEFAULT 'en',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `degree_types`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `degree_types` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `degree_level_id` int DEFAULT '0',
+  `degree_type_id` int DEFAULT '0',
+  `degree_type` varchar(200) DEFAULT NULL,
+  `is_default` tinyint(1) DEFAULT '0',
+  `is_active` tinyint(1) DEFAULT NULL,
+  `sort_order` int DEFAULT '99999',
+  `lang` varchar(10) DEFAULT 'en',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `failed_jobs`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `failed_jobs` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `connection` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `queue` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payload` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `exception` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `failed_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `faqs`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `faqs` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `faq_question` mediumtext,
+  `faq_answer` mediumtext,
+  `sort_order` int DEFAULT '99999',
+  `lang` varchar(10) DEFAULT 'en',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `favourite_applicants`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `favourite_applicants` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` int DEFAULT NULL,
+  `job_id` int DEFAULT NULL,
+  `school_id` int DEFAULT NULL,
+  `status` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `favourites_company`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `favourites_company` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` int DEFAULT NULL,
+  `company_slug` varchar(150) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `favourites_job`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `favourites_job` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` int DEFAULT NULL,
+  `job_slug` varchar(150) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `favourites_school`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `favourites_school` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` int DEFAULT NULL,
+  `school_slug` varchar(150) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `functional_areas`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `functional_areas` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `functional_area_id` int DEFAULT '0',
+  `functional_area` varchar(200) DEFAULT NULL,
+  `is_default` tinyint(1) DEFAULT '0',
+  `is_active` tinyint(1) DEFAULT NULL,
+  `sort_order` int DEFAULT '99999',
+  `lang` varchar(10) DEFAULT 'en',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `genders`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `genders` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `gender_id` int DEFAULT '0',
+  `gender` varchar(30) DEFAULT NULL,
+  `is_default` tinyint(1) DEFAULT '0',
+  `is_active` tinyint(1) DEFAULT NULL,
+  `sort_order` int DEFAULT '99999',
+  `lang` varchar(10) DEFAULT 'en',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `industries`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `industries` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `industry_id` int DEFAULT '0',
+  `industry` varchar(150) DEFAULT NULL,
+  `is_active` tinyint(1) DEFAULT '1',
+  `sort_order` int DEFAULT '99999',
+  `lang` varchar(10) DEFAULT 'en',
+  `is_default` tinyint(1) DEFAULT '0',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `job_alerts`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `job_alerts` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(500) DEFAULT NULL,
+  `user_id` int DEFAULT NULL,
+  `email` varchar(500) DEFAULT NULL,
+  `search_title` text,
+  `country_id` varchar(500) DEFAULT NULL,
+  `state_id` int DEFAULT NULL,
+  `city_id` int DEFAULT NULL,
+  `functional_area_id` int DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `job_apply`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `job_apply` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` int DEFAULT NULL,
+  `job_id` int DEFAULT NULL,
+  `cv_id` int DEFAULT NULL,
+  `current_salary` int DEFAULT NULL,
+  `expected_salary` int DEFAULT NULL,
+  `salary_currency` varchar(5) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `job_apply_rejected`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `job_apply_rejected` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `apply_id` int DEFAULT NULL,
+  `user_id` int DEFAULT NULL,
+  `job_id` int DEFAULT NULL,
+  `cv_id` int DEFAULT NULL,
+  `current_salary` int DEFAULT NULL,
+  `expected_salary` int DEFAULT NULL,
+  `salary_currency` varchar(5) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `job_experiences`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `job_experiences` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `job_experience_id` int DEFAULT '0',
+  `job_experience` varchar(200) DEFAULT NULL,
+  `is_default` tinyint(1) DEFAULT '0',
+  `is_active` tinyint(1) DEFAULT NULL,
+  `sort_order` int DEFAULT '99999',
+  `lang` varchar(10) DEFAULT 'en',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `job_shifts`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `job_shifts` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `job_shift_id` int DEFAULT '0',
+  `job_shift` varchar(200) DEFAULT NULL,
+  `is_default` tinyint(1) DEFAULT '0',
+  `is_active` tinyint(1) DEFAULT NULL,
+  `sort_order` int DEFAULT '99999',
+  `lang` varchar(10) DEFAULT 'en',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `job_skills`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `job_skills` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `job_skill_id` int DEFAULT '0',
+  `job_skill` varchar(200) DEFAULT NULL,
+  `is_default` tinyint(1) DEFAULT '0',
+  `is_active` tinyint(1) DEFAULT NULL,
+  `sort_order` int DEFAULT '99999',
+  `lang` varchar(10) DEFAULT 'en',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `job_titles`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `job_titles` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `job_title_id` int DEFAULT '0',
+  `job_title` varchar(200) DEFAULT NULL,
+  `is_default` tinyint(1) DEFAULT '0',
+  `is_active` tinyint(1) DEFAULT NULL,
+  `sort_order` int DEFAULT '99999',
+  `lang` varchar(10) DEFAULT 'en',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `job_types`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `job_types` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `job_type_id` int DEFAULT '0',
+  `job_type` varchar(200) DEFAULT NULL,
+  `is_default` tinyint(1) DEFAULT '0',
+  `is_active` tinyint(1) DEFAULT NULL,
+  `sort_order` int DEFAULT '99999',
+  `lang` varchar(10) DEFAULT 'en',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `jobs`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `jobs` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `school_id` int DEFAULT NULL,
+  `title` varchar(200) DEFAULT NULL,
+  `description` text,
+  `benefits` text,
+  `country_id` int DEFAULT NULL,
+  `state_id` int DEFAULT NULL,
+  `city_id` int DEFAULT NULL,
+  `is_freelance` tinyint(1) DEFAULT '0',
+  `career_level_id` int DEFAULT NULL,
+  `salary_from` int DEFAULT NULL,
+  `salary_to` int DEFAULT NULL,
+  `hide_salary` tinyint(1) DEFAULT '0',
+  `salary_currency` varchar(5) DEFAULT NULL,
+  `salary_period_id` int DEFAULT NULL,
+  `functional_area_id` int DEFAULT NULL,
+  `job_type_id` int DEFAULT NULL,
+  `job_shift_id` int DEFAULT NULL,
+  `num_of_positions` int DEFAULT NULL,
+  `gender_id` int DEFAULT NULL,
+  `expiry_date` timestamp NULL DEFAULT NULL,
+  `degree_level_id` int DEFAULT NULL,
+  `job_experience_id` int DEFAULT NULL,
+  `is_active` tinyint(1) DEFAULT '1',
+  `is_featured` tinyint(1) DEFAULT '0',
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  `search` text,
+  `slug` varchar(210) DEFAULT NULL,
+  `reference` varchar(255) DEFAULT NULL,
+  `location` varchar(255) DEFAULT NULL,
+  `logo` varchar(255) DEFAULT NULL,
+  `type` varchar(255) DEFAULT NULL,
+  `postal_code` varchar(255) DEFAULT NULL,
+  `job_advertiser` varchar(255) DEFAULT NULL,
+  `application_url` varchar(255) DEFAULT NULL,
+  `json_object` longtext,
+  PRIMARY KEY (`id`),
+  FULLTEXT KEY `full_search` (`search`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `language_levels`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `language_levels` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `language_level_id` int DEFAULT '0',
+  `language_level` varchar(40) NOT NULL,
+  `is_default` int DEFAULT '0',
+  `is_active` int NOT NULL DEFAULT '1',
+  `sort_order` int NOT NULL DEFAULT '9999',
+  `lang` varchar(10) NOT NULL DEFAULT 'en',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `languages`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `languages` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `lang` varchar(250) DEFAULT NULL,
+  `native` varchar(250) DEFAULT NULL,
+  `iso_code` varchar(10) DEFAULT NULL,
+  `is_active` tinyint(1) DEFAULT '0',
+  `is_rtl` tinyint(1) NOT NULL DEFAULT '0',
+  `is_default` tinyint(1) NOT NULL DEFAULT '0',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `major_subjects`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `major_subjects` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `major_subject_id` int DEFAULT '0',
+  `major_subject` varchar(200) DEFAULT NULL,
+  `is_default` tinyint(1) DEFAULT '0',
+  `is_active` tinyint(1) DEFAULT NULL,
+  `sort_order` int DEFAULT '99999',
+  `lang` varchar(10) DEFAULT 'en',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `manage_job_skills`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `manage_job_skills` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `job_id` int DEFAULT '0',
+  `job_skill_id` int DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `marital_statuses`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `marital_statuses` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `marital_status_id` int DEFAULT '0',
+  `marital_status` varchar(40) NOT NULL,
+  `is_default` int DEFAULT '0',
+  `is_active` int NOT NULL DEFAULT '1',
+  `sort_order` int NOT NULL DEFAULT '9999',
+  `lang` varchar(10) NOT NULL DEFAULT 'en',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `migrations`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `migrations` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `migration` varchar(191) NOT NULL,
+  `batch` int NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `ownership_types`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `ownership_types` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `ownership_type_id` int DEFAULT '0',
+  `ownership_type` varchar(200) DEFAULT NULL,
+  `is_default` tinyint(1) DEFAULT '0',
+  `is_active` tinyint(1) DEFAULT NULL,
+  `sort_order` int DEFAULT '99999',
+  `lang` varchar(10) DEFAULT 'en',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `packages`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `packages` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `package_title` varchar(150) DEFAULT NULL,
+  `package_price` float(7,2) DEFAULT '0.00',
+  `package_num_days` int DEFAULT '0',
+  `package_num_listings` int DEFAULT '0',
+  `package_for` enum('job_seeker','employer','cv_search') DEFAULT 'job_seeker',
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `password_resets`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `password_resets` (
+  `email` varchar(191) NOT NULL,
+  `token` varchar(191) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  KEY `password_resets_email_index` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `payu_transactions`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `payu_transactions` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `paid_for_id` int unsigned DEFAULT NULL,
+  `paid_for_type` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `transaction_id` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `gateway` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `body` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `destination` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `hash` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `response` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `status` enum('pending','failed','successful','invalid') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'pending',
+  `verified_at` timestamp NULL DEFAULT NULL,
+  `deleted_at` timestamp NULL DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `profile_cvs`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `profile_cvs` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` int DEFAULT NULL,
+  `title` varchar(100) DEFAULT NULL,
+  `cv_file` varchar(120) DEFAULT NULL,
+  `is_default` tinyint(1) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `profile_education_major_subjects`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `profile_education_major_subjects` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `profile_education_id` int DEFAULT NULL,
+  `major_subject_id` int DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `profile_educations`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `profile_educations` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` int DEFAULT NULL,
+  `degree_level_id` int DEFAULT NULL,
+  `degree_type_id` int DEFAULT NULL,
+  `degree_title` varchar(150) DEFAULT NULL,
+  `country_id` int DEFAULT NULL,
+  `state_id` int DEFAULT NULL,
+  `city_id` int DEFAULT NULL,
+  `date_completion` varchar(15) DEFAULT NULL,
+  `institution` varchar(150) DEFAULT NULL,
+  `degree_result` varchar(20) DEFAULT NULL,
+  `result_type_id` int DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `profile_experiences`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `profile_experiences` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` int DEFAULT NULL,
+  `title` varchar(100) DEFAULT NULL,
+  `company` varchar(120) DEFAULT NULL,
+  `country_id` int DEFAULT NULL,
+  `state_id` int DEFAULT NULL,
+  `city_id` int DEFAULT NULL,
+  `date_start` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  `date_end` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  `is_currently_working` tinyint(1) DEFAULT NULL,
+  `description` text,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `profile_languages`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `profile_languages` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` int DEFAULT NULL,
+  `language_id` int DEFAULT NULL,
+  `language_level_id` int DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `profile_projects`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `profile_projects` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` int DEFAULT NULL,
+  `name` varchar(100) DEFAULT NULL,
+  `image` varchar(120) DEFAULT NULL,
+  `description` text,
+  `url` tinytext,
+  `date_start` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  `date_end` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  `is_on_going` tinyint(1) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `profile_skills`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `profile_skills` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` int DEFAULT NULL,
+  `job_skill_id` int DEFAULT NULL,
+  `job_experience_id` int DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `profile_summaries`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `profile_summaries` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` int DEFAULT NULL,
+  `summary` text,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `profile_vidproof`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `profile_vidproof` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` int DEFAULT NULL,
+  `vidproof_file` varchar(120) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `profile_wwc`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `profile_wwc` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` int DEFAULT NULL,
+  `wwc_file` varchar(120) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `queue_jobs`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `queue_jobs` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `queue` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payload` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `attempts` tinyint unsigned NOT NULL,
+  `reserved_at` int unsigned DEFAULT NULL,
+  `available_at` int unsigned NOT NULL,
+  `created_at` int unsigned NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `report_abuse_company_messages`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `report_abuse_company_messages` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `your_name` varchar(100) DEFAULT NULL,
+  `your_email` varchar(100) DEFAULT NULL,
+  `company_url` mediumtext,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `report_abuse_messages`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `report_abuse_messages` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `your_name` varchar(100) DEFAULT NULL,
+  `your_email` varchar(100) DEFAULT NULL,
+  `job_url` tinytext,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `result_types`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `result_types` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `result_type_id` int DEFAULT '0',
+  `result_type` varchar(40) NOT NULL,
+  `is_default` int DEFAULT '0',
+  `is_active` int NOT NULL DEFAULT '1',
+  `sort_order` int NOT NULL DEFAULT '9999',
+  `lang` varchar(10) NOT NULL DEFAULT 'en',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `roles`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `roles` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `role_name` varchar(50) NOT NULL,
+  `role_abbreviation` varchar(30) NOT NULL,
+  `role_description` varchar(250) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `salary_periods`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `salary_periods` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `salary_period_id` int DEFAULT '0',
+  `salary_period` varchar(200) DEFAULT NULL,
+  `is_default` tinyint(1) DEFAULT '0',
+  `is_active` tinyint(1) DEFAULT NULL,
+  `sort_order` int DEFAULT '99999',
+  `lang` varchar(10) DEFAULT 'en',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `school_messages`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `school_messages` (
+  `id` int NOT NULL,
+  `school_id` int DEFAULT NULL,
+  `seeker_id` int DEFAULT NULL,
+  `message` text CHARACTER SET utf8 COLLATE utf8_general_ci,
+  `status` enum('viewed','unviewed') NOT NULL DEFAULT 'unviewed',
+  `type` enum('message','reply') DEFAULT 'message',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `school_password_resets`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `school_password_resets` (
+  `email` varchar(191) NOT NULL,
+  `token` varchar(191) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `schools`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `schools` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(155) DEFAULT NULL,
+  `email` varchar(100) DEFAULT NULL,
+  `ceo` varchar(60) DEFAULT NULL,
+  `industry_id` int DEFAULT '0',
+  `ownership_type_id` int DEFAULT '0',
+  `description` mediumtext,
+  `location` varchar(155) DEFAULT NULL,
+  `no_of_offices` int DEFAULT NULL,
+  `website` varchar(155) DEFAULT NULL,
+  `no_of_employees` varchar(15) DEFAULT NULL,
+  `established_in` varchar(12) DEFAULT NULL,
+  `fax` varchar(30) DEFAULT NULL,
+  `phone` varchar(30) DEFAULT NULL,
+  `logo` varchar(155) DEFAULT NULL,
+  `country_id` int DEFAULT '0',
+  `state_id` int DEFAULT '0',
+  `city_id` int DEFAULT '0',
+  `slug` varchar(155) DEFAULT NULL,
+  `is_active` tinyint(1) DEFAULT '1',
+  `is_featured` tinyint(1) DEFAULT '0',
+  `verified` tinyint(1) DEFAULT '0',
+  `verification_token` varchar(255) DEFAULT NULL,
+  `password` varchar(100) DEFAULT NULL,
+  `remember_token` varchar(100) DEFAULT NULL,
+  `map` text,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  `facebook` varchar(250) DEFAULT NULL,
+  `twitter` varchar(250) DEFAULT NULL,
+  `linkedin` varchar(250) DEFAULT NULL,
+  `google_plus` varchar(250) DEFAULT NULL,
+  `pinterest` varchar(250) DEFAULT NULL,
+  `package_id` int DEFAULT '0',
+  `package_start_date` timestamp NULL DEFAULT NULL,
+  `package_end_date` timestamp NULL DEFAULT NULL,
+  `jobs_quota` int DEFAULT '0',
+  `availed_jobs_quota` int DEFAULT '0',
+  `is_subscribed` tinyint(1) DEFAULT '1',
+  `cvs_package_id` int DEFAULT NULL,
+  `cvs_package_start_date` timestamp NULL DEFAULT NULL,
+  `cvs_package_end_date` timestamp NULL DEFAULT NULL,
+  `cvs_quota` int DEFAULT NULL,
+  `availed_cvs_quota` int DEFAULT NULL,
+  `availed_cvs_ids` text,
+  `email_verified_at` timestamp NULL DEFAULT NULL,
+  `payment_method` varchar(255) DEFAULT NULL,
+  `type` varchar(255) DEFAULT NULL,
+  `count` int DEFAULT NULL,
+  `deligate` varchar(60) DEFAULT NULL,
+  `student_enrollments` int DEFAULT '0',
+  `abn` varchar(155) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=DYNAMIC;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `send_to_friend_messages`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `send_to_friend_messages` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `your_name` varchar(100) DEFAULT NULL,
+  `your_email` varchar(100) DEFAULT NULL,
+  `job_url` mediumtext,
+  `friend_name` varchar(100) DEFAULT NULL,
+  `friend_email` varchar(100) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `seo`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `seo` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `page_title` text,
+  `seo_title` text,
+  `seo_description` text,
+  `seo_keywords` text,
+  `seo_other` text,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `site_settings`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `site_settings` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `site_name` varchar(100) DEFAULT NULL,
+  `site_slogan` varchar(150) DEFAULT NULL,
+  `site_logo` varchar(100) DEFAULT NULL,
+  `site_phone_primary` varchar(20) DEFAULT NULL,
+  `site_phone_secondary` varchar(20) DEFAULT NULL,
+  `default_country_id` int DEFAULT NULL,
+  `default_currency_code` varchar(4) DEFAULT NULL,
+  `site_street_address` varchar(250) DEFAULT NULL,
+  `site_google_map` mediumtext,
+  `mail_driver` enum('array','log','sparkpost','ses','mandrill','mailgun','sendmail','smtp','mail') DEFAULT 'smtp',
+  `mail_host` varchar(100) DEFAULT NULL,
+  `mail_port` int DEFAULT NULL,
+  `mail_from_address` varchar(100) DEFAULT NULL,
+  `mail_from_name` varchar(100) DEFAULT NULL,
+  `mail_to_address` varchar(100) DEFAULT NULL,
+  `mail_to_name` varchar(100) DEFAULT NULL,
+  `mail_encryption` varchar(10) DEFAULT NULL,
+  `mail_username` varchar(100) DEFAULT NULL,
+  `mail_password` varchar(100) DEFAULT NULL,
+  `mail_sendmail` varchar(50) DEFAULT NULL,
+  `mail_pretend` varchar(50) DEFAULT NULL,
+  `mailgun_domain` varchar(100) DEFAULT NULL,
+  `mailgun_secret` varchar(100) DEFAULT NULL,
+  `mandrill_secret` varchar(100) DEFAULT NULL,
+  `sparkpost_secret` varchar(100) DEFAULT NULL,
+  `ses_key` varchar(100) DEFAULT NULL,
+  `ses_secret` varchar(100) DEFAULT NULL,
+  `ses_region` varchar(100) DEFAULT NULL,
+  `facebook_address` text,
+  `twitter_address` text,
+  `google_plus_address` text,
+  `youtube_address` text,
+  `instagram_address` text,
+  `pinterest_address` text,
+  `linkedin_address` text,
+  `tumblr_address` text,
+  `flickr_address` text,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `index_page_below_top_employes_ad` mediumtext,
+  `above_footer_ad` mediumtext,
+  `dashboard_page_ad` mediumtext,
+  `cms_page_ad` mediumtext,
+  `listing_page_vertical_ad` mediumtext,
+  `listing_page_horizontal_ad` mediumtext,
+  `nocaptcha_sitekey` varchar(150) DEFAULT NULL,
+  `nocaptcha_secret` varchar(150) DEFAULT NULL,
+  `facebook_app_id` varchar(150) DEFAULT NULL,
+  `facebeek_app_secret` varchar(150) DEFAULT NULL,
+  `google_app_id` varchar(150) DEFAULT NULL,
+  `google_app_secret` varchar(150) DEFAULT NULL,
+  `twitter_app_id` varchar(150) DEFAULT NULL,
+  `twitter_app_secret` varchar(150) DEFAULT NULL,
+  `paypal_account` varchar(250) DEFAULT NULL,
+  `paypal_client_id` varchar(250) DEFAULT NULL,
+  `paypal_secret` varchar(250) DEFAULT NULL,
+  `paypal_live_sandbox` enum('live','sandbox') DEFAULT 'sandbox',
+  `stripe_key` varchar(250) DEFAULT NULL,
+  `stripe_secret` varchar(250) DEFAULT NULL,
+  `bank_details` mediumtext,
+  `listing_age` int NOT NULL DEFAULT '15',
+  `country_specific_site` tinyint(1) DEFAULT '0',
+  `is_paypal_active` tinyint(1) DEFAULT '1',
+  `is_bank_transfer_active` tinyint(1) DEFAULT '1',
+  `is_jobseeker_package_active` tinyint(1) NOT NULL DEFAULT '0',
+  `is_stripe_active` tinyint(1) DEFAULT '1',
+  `is_slider_active` tinyint(1) DEFAULT '0',
+  `mailchimp_api_key` tinytext,
+  `mailchimp_list_name` tinytext,
+  `mailchimp_list_id` tinytext,
+  `is_company_package_active` tinyint(1) NOT NULL DEFAULT '1',
+  `is_payu_active` tinyint(1) DEFAULT '1',
+  `payu_money_mode` varchar(255) DEFAULT NULL,
+  `payu_money_key` varchar(255) DEFAULT NULL,
+  `salt` varchar(255) DEFAULT NULL,
+  `check_time` timestamp NULL DEFAULT NULL,
+  `ganalytics` mediumtext,
+  `google_tag_manager_for_body` text,
+  `google_tag_manager_for_head` text,
+  `username_jobg8` varchar(255) DEFAULT NULL,
+  `password_jobg8` varchar(255) DEFAULT NULL,
+  `accountnumber_jobg8` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=DYNAMIC;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `sliders`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `sliders` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `slider_id` int DEFAULT '0',
+  `slider_image` varchar(150) DEFAULT NULL,
+  `slider_heading` varchar(250) DEFAULT NULL,
+  `slider_description` tinytext,
+  `slider_link` tinytext,
+  `slider_link_text` varchar(100) DEFAULT NULL,
+  `lang` varchar(10) DEFAULT 'en',
+  `is_default` tinyint(1) DEFAULT '0',
+  `is_active` tinyint(1) DEFAULT '1',
+  `sort_order` int DEFAULT '99999',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `states`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `states` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `state_id` int DEFAULT '0',
+  `state` varchar(40) NOT NULL,
+  `country_id` int NOT NULL DEFAULT '1',
+  `is_default` int DEFAULT '0',
+  `is_active` int NOT NULL DEFAULT '1',
+  `sort_order` int NOT NULL DEFAULT '9999',
+  `lang` varchar(10) NOT NULL DEFAULT 'en',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `subscriptions`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `subscriptions` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `email` varchar(150) CHARACTER SET utf8 COLLATE utf8_unicode_ci DEFAULT NULL,
+  `name` varchar(150) CHARACTER SET utf8 COLLATE utf8_unicode_ci DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `testimonials`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `testimonials` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `testimonial_id` int DEFAULT '0',
+  `testimonial_by` varchar(100) DEFAULT NULL,
+  `testimonial` varchar(600) DEFAULT NULL,
+  `company` varchar(150) DEFAULT NULL,
+  `is_default` tinyint(1) DEFAULT '0',
+  `is_active` tinyint(1) DEFAULT NULL,
+  `sort_order` int DEFAULT '99999',
+  `lang` varchar(10) DEFAULT 'en',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `unlocked_users`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `unlocked_users` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `school_id` int DEFAULT NULL,
+  `unlocked_users_ids` text,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `user_messages`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `user_messages` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `listing_id` int DEFAULT NULL,
+  `listing_title` varchar(150) DEFAULT NULL,
+  `from_id` int DEFAULT NULL,
+  `to_id` int DEFAULT NULL,
+  `to_email` varchar(100) DEFAULT NULL,
+  `to_name` varchar(100) DEFAULT NULL,
+  `from_name` varchar(100) DEFAULT NULL,
+  `from_email` varchar(100) DEFAULT NULL,
+  `from_phone` varchar(20) DEFAULT NULL,
+  `message_txt` mediumtext,
+  `subject` varchar(200) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `users`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `users` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `first_name` varchar(100) DEFAULT NULL,
+  `middle_name` varchar(100) DEFAULT NULL,
+  `last_name` varchar(100) DEFAULT NULL,
+  `name` varchar(250) DEFAULT NULL,
+  `email` varchar(100) DEFAULT NULL,
+  `father_name` varchar(100) DEFAULT NULL,
+  `date_of_birth` date DEFAULT NULL,
+  `gender_id` int DEFAULT NULL,
+  `marital_status_id` int DEFAULT NULL,
+  `nationality_id` int DEFAULT NULL,
+  `national_id_card_number` varchar(100) DEFAULT NULL,
+  `country_id` varchar(50) DEFAULT NULL,
+  `state_id` varchar(50) DEFAULT NULL,
+  `city_id` varchar(50) DEFAULT NULL,
+  `phone` varchar(20) DEFAULT NULL,
+  `mobile_num` varchar(25) DEFAULT NULL,
+  `job_experience_id` int DEFAULT NULL,
+  `career_level_id` int DEFAULT NULL,
+  `industry_id` int DEFAULT NULL,
+  `functional_area_id` int DEFAULT NULL,
+  `current_salary` varchar(100) DEFAULT NULL,
+  `expected_salary` varchar(100) DEFAULT NULL,
+  `salary_currency` varchar(10) DEFAULT NULL,
+  `street_address` tinytext,
+  `is_active` int DEFAULT '0',
+  `verified` tinyint(1) NOT NULL DEFAULT '0',
+  `verification_token` varchar(255) DEFAULT NULL,
+  `provider` varchar(35) DEFAULT NULL,
+  `provider_id` varchar(255) DEFAULT NULL,
+  `password` varchar(100) DEFAULT NULL,
+  `remember_token` varchar(100) DEFAULT NULL,
+  `image` varchar(100) DEFAULT NULL,
+  `cover_image` varchar(100) DEFAULT NULL,
+  `lang` varchar(10) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `is_immediate_available` tinyint(1) DEFAULT '1',
+  `num_profile_views` int DEFAULT '0',
+  `package_id` int DEFAULT '0',
+  `package_start_date` timestamp NULL DEFAULT NULL,
+  `package_end_date` timestamp NULL DEFAULT NULL,
+  `jobs_quota` int DEFAULT '0',
+  `availed_jobs_quota` int DEFAULT '0',
+  `search` text,
+  `is_subscribed` tinyint(1) DEFAULT '1',
+  `video_link` text,
+  `email_verified_at` timestamp NULL DEFAULT NULL,
+  `vit_rego` varchar(100) DEFAULT NULL,
+  `deligate` varchar(60) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `users_email_unique` (`email`),
+  FULLTEXT KEY `full_search` (`search`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=DYNAMIC;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `videos`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `videos` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `video_id` int DEFAULT '0',
+  `video_title` tinytext,
+  `video_text` text,
+  `video_link` text,
+  `is_default` tinyint(1) DEFAULT '0',
+  `is_active` tinyint(1) DEFAULT NULL,
+  `sort_order` int DEFAULT '99999',
+  `lang` varchar(10) DEFAULT 'en',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=COMPACT;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `widget_pages`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `widget_pages` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `slug` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `status` enum('active','blocked') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'active',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `widgets`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `widgets` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `widget_page_id` int unsigned NOT NULL,
+  `is_description` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `extra_fields` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `extra_field_title_1` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_field_title_2` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_field_title_3` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_field_title_4` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_field_title_5` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_field_title_6` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_field_title_7` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `is_extra_image_title_1` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_image_title_1` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_image_1_height` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_image_1_width` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `is_extra_image_title_2` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_image_title_2` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_image_2_height` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_image_2_width` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `status` enum('active','blocked') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'active',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `widgets_widget_page_id_foreign` (`widget_page_id`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `widgets_data`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `widgets_data` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `widget_id` int unsigned NOT NULL,
+  `description` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `extra_field_1` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_field_2` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_field_3` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_field_4` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_field_5` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_field_6` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_field_7` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_field_8` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_field_9` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_field_10` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_field_11` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_field_12` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_field_13` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_field_14` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_field_15` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_field_16` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_field_17` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_field_18` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_field_19` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_field_20` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_image_1` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_image_2` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `radio_button_1` tinyint DEFAULT '0',
+  `radio_button_2` tinyint DEFAULT '0',
+  `radio_button_3` tinyint DEFAULT '0',
+  `status` enum('active','blocked') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'active',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `widgets_data_widget_id_foreign` (`widget_id`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+INSERT INTO `migrations` VALUES (1,'2014_10_12_000000_create_users_table',1);
+INSERT INTO `migrations` VALUES (2,'2014_10_12_100000_create_password_resets_table',1);
+INSERT INTO `migrations` VALUES (3,'2018_03_26_195605_create_categories_table',1);
+INSERT INTO `migrations` VALUES (4,'2020_10_21_015802_create_payu_transactions_table',2);
